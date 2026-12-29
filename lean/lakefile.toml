@@ -1,0 +1,24 @@
+name = "rectangleCovers"
+version = "1.0.0"
+defaultTargets = ["RectangleCovers"]
+fixedToolchain = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "RectangleCovers"
+# These proofs use traditional Lean imports.
+allowNonModules = true
+roots = [
+  "Aggregate", "CoinAverage", "DCover", "DLower",
+  "DModel", "DSeparation", "DUpper", "Defs",
+  "ExactDefs", "Final", "MissChain", "Model",
+  "NoReplace", "PermLaw", "Repair", "Restrict",
+  "SampleLaw", "Tails", "UpperBuild", "UpperCover",
+  "UpperDefs", "UpperFields", "UpperFinal", "UpperLeft",
+  "UpperRight", "UpperRound", "Variance", "Weights",
+]

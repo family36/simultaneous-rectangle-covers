@@ -1,0 +1,707 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,textwidth=151mm,textheight=235mm,top=30mm,
+            headheight=15pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{163E49}
+\definecolor{link}{HTML}{126573}
+\definecolor{muted}{HTML}{49616A}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdfauthor={Keita Yamamoto},
+  pdftitle={Simultaneous rectangle covers for complements of bounded-degree relations}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Simultaneous rectangle covers}
+\fancyhead[R]{\small\color{muted}Keita Yamamoto}
+\fancyfoot[L]{\small\color{muted}Preprint v1.0.0 \enspace\textperiodcentered\enspace Not peer reviewed}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{2.7ex plus .6ex minus .3ex}{1.15ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .5ex minus .2ex}{.8ex}
+\newtheoremstyle{result}{.85em}{.85em}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathcal P_n}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D_\Delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lang}{\mathcal L_n}
+\newcommand{\E}{\mathbb E}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\kern.15em\nolinkurl{#1}}}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Simultaneous rectangle covers for\\[3pt]
+  complements of bounded-degree relations\par}
+  \vspace{1.2em}
+  {\large Keita Yamamoto\par}
+\end{center}
+\medskip
+\begin{quotation}
+\noindent\textbf{\color{ink}Abstract.}
+How many different row sets and column sets are needed to cover the
+complement of every permutation matrix by rectangles? The lists are
+fixed in advance. Each permutation selects which row sets to pair with
+which column sets. We prove that the minimum size of the larger
+list is $\Theta(n^{2/3})$ for $n\times n$ matrices. For the test
+$y\ne P(x)$, each cut of the triple $(x,P,y)$ considered separately
+requires only $\Theta(\log n)$ labels. The lower bound constructs a single
+permutation that avoids a
+chosen cell and meets every candidate rectangle containing it. We obtain
+the upper bound from separating codes. It holds uniformly for all
+forbidden relations of bounded degree on both sides. For a family of
+three-letter languages, restricting the suffix languages of individual
+states increases the minimum size of a nondeterministic finite automaton
+by a factor of $\Omega(n^{1/3})$.
+\end{quotation}
+
+\section{Two cuts of the same input}
+
+Consider a word of three letters $xPy$, where $x$ and $y$ are numbers
+and $P$ is a permutation. The word is accepted if $y\ne P(x)$.
+At the cut $x\mid Py$, the side holding $Py$ can compute $P^{-1}(y)$.
+A certificate of acceptance gives a bit position and the bit of $x$ there,
+so that the other side can check a mismatch. At $xP\mid y$, the analogous
+certificate compares $P(x)$ with $y$.
+
+Let $P$ exchange $010$ and $101$ and fix the other three-bit numbers.
+For $x=010$, $y=111$, the first cut can certify that $x$ starts with $0$,
+while $P^{-1}(y)$ starts with $1$. The second cut can certify that
+the middle bit of $y$ is $1$, while that of $P(x)$ is $0$.
+Can we use these two certificates at $x\mid P\mid y$? The middle test
+sees $P$ and the reported bits of $x$ and $y$. It sees exactly the same
+data for $x=y=011$, a forbidden pair.
+
+Separate cuts can underestimate the width needed for a three-block
+language \cite[Section~3]{hps}. We determine this width for all
+permutations by bounding the larger of the two label counts.
+The main step uses both families at once.
+
+\section{Model and bounds}\label{sec:model}
+
+Let $X$ and $Y$ be two copies of an $n$-element set, $n\ge 2$. Write
+$\PP$ for the set of graphs of bijections $X\to Y$, and $\DD$ for all
+relations $R\subseteq X\times Y$ in which each vertex on either side
+has degree at most the integer $\Delta\ge1$. We identify a permutation
+$P$ with its graph when taking intersections. For $A\subseteq X$, write
+$R(A)$ for the set of neighbors of $A$, and use $R^{-1}(B)$ analogously.
+
+For a family $\CC$ of forbidden relations, choose finite sets $I,J$ of
+labels and three Boolean predicates $L,M,U$ before seeing the input.
+For all $x\in X$, $R\in\CC$ and $y\in Y$, require
+\begin{equation}\label{eq:rule}
+ (x,y)\notin R
+ \quad\Longleftrightarrow\quad
+ \exists i\in I,\ j\in J\quad L(x,i)\land M(R,i,j)\land U(y,j).
+\end{equation}
+Witnesses may depend on the entire triple. The rules may be nonuniform,
+with no cost for computation. Write $a=|I|$, $b=|J|$. The \emph{simultaneous
+width} $K(\CC)$ is the minimum of $\max\{a,b\}$ over correct rules. Singleton
+labels on both sides suffice.
+
+\begin{theorem}\label{thm:main}
+Suppose $\PP\subseteq\CC\subseteq\DD$. Let $q$ be the least power of
+two at least $\max\{n^{1/3},\Delta+1\}$, and $Q$ the least power of
+two strictly greater than $2\Delta q$. Then
+\begin{equation}\label{eq:width}
+ \frac{n^{2/3}}8 < K(\CC)
+ \le \max\{(\Delta+1)q^2,Q^2\}
+ \le 64\Delta^2(\Delta+1)^2 n^{2/3}.
+\end{equation}
+Thus $K(\CC)=\Theta_\Delta(n^{2/3})$ for fixed $\Delta$. The lower bound
+uses only $\PP$. One choice of the three predicates satisfies the stated
+upper bound for all of $\DD$.
+\end{theorem}
+
+\subsection{Rectangle formulation}
+
+Set $A_i=\{x\mid L(x,i)\}$ and $B_j=\{y\mid U(y,j)\}$. These are
+indexed families, so repetitions are allowed. If $M(R,i,j)$ holds, then
+every point of $A_i\times B_j$ is accepted. Hence that rectangle must be
+disjoint from $R$. Conversely, we may enable every disjoint rectangle.
+It follows that the two families support a correct rule exactly when
+\begin{equation}\label{eq:cover}
+ (X\times Y)\setminus R
+   = \bigcup_{\substack{i\in I,\ j\in J\\ R(A_i)\cap B_j=\varnothing}}
+         A_i\times B_j
+ \qquad (R\in\CC).
+\end{equation}
+The lists $(A_i)$ and $(B_j)$ are shared across all the covers.
+Only the choice of which rectangles to use depends on $R$.
+
+\subsection{One cut at a time}
+
+For the left cut the rule has the form
+$\exists i\,[L(x,i)\land V(R,y,i)]$, with a single label set.
+The right cut has the analogous form with $x,R$ on one side and $y$
+on the other. Each minimum counts the rectangles needed to cover the
+ones of the corresponding two-input Boolean matrix.
+
+\begin{proposition}\label{prop:cut}
+Under the hypotheses of Theorem~\ref{thm:main}, the minimum number of
+labels at either cut separately is $\Theta_\Delta(\log n)$.
+\end{proposition}
+
+\begin{proof}
+Fix the identity permutation. Two different $x$'s must allow different
+sets of labels, since pairing them with the right copy of one of them
+gives different answers. Thus $m$ labels imply $2^m\ge n$.
+
+For the upper bound it suffices to separate a point $x$ from
+$S=R^{-1}(\{y\})$ whenever $x\notin S$. This is the usual cover-free
+family condition for one point against at most $\Delta$ others
+\cite[Theorem~3.13(1)]{wei}. For completeness, choose $m$ random subsets
+of $X$ by independent fair coins. For a fixed $x\notin S$ with
+$|S|\le\Delta$, a subset contains $x$ and misses $S$ with probability
+$2^{-1-|S|}\ge 2^{-1-\Delta}$. There are at most $n(n+1)^\Delta$ such
+pairs, by encoding $S$ as a sorted list padded with a spare symbol.
+The expected number of pairs left unseparated is at most
+\[
+ n(n+1)^\Delta \exp(-m/2^{\Delta+1})<1
+ \quad\text{for}\quad
+ m=2^{\Delta+1}\bigl((\Delta+1)\lceil\log_2(n+1)\rceil+1\bigr).
+\]
+Fix a successful list. Its index certifies membership of $x$ on one
+side and avoidance of $S$ on the other. Exchanging the sides proves
+both bounds for the right cut.
+\end{proof}
+
+With fixed-length binary encodings, the larger label length is
+$\lceil\log_2\max\{a,b\}\rceil$. Its optimum is
+$\frac23\log_2 n+O_\Delta(1)$ bits by Theorem~\ref{thm:main}. A single cut
+needs only $\log_2\log_2 n+O_\Delta(1)$ bits. These costs exclude the
+length of the input relation.
+
+\newpage
+\subsection{What counting pairs can prove}\label{sec:counting}
+
+Hromkovi\v c, Petersen and Schnitger \cite[pp.~2977--2978]{hps}
+recount a three-block argument in which the $2^m$ words $xxx$ for $m$-bit
+blocks $x$ require distinct \emph{pairs} of boundary states. To embed
+Gruber's letter version \cite{gruber}, reserve one point $*$ and let
+$P_c$ transpose $c$ and $*$ for each $c\ne *$. For $x,y\ne *$ we have
+\[
+ y\ne P_c(x)\quad\Longleftrightarrow\quad x=c\ \text{or}\ x\ne y .
+\]
+Choose a witnessing pair for each accepted triple $(x,P_x,x)$.
+If two distinct points $x,z$ use the same pair, the end tests for $x$ and the middle
+test for $P_z$ accept $(x,P_z,x)$, a contradiction. This gives $ab\ge n-1$.
+
+For a separate count, index rows by permutations and columns by endpoint
+pairs. The support $D_P=\{(i,j)\mid M(P,i,j)\}$ determines row $P$ by
+a union of rectangles. The $n!$ complements are distinct, so $2^{ab}\ge n!$
+by row distinguishability \cite{gh}. Thus
+$\max\{a,b\}\ge\sqrt{\log_2(n!)}=\Theta(\sqrt{n\log n})$.
+
+The bound $ab\ge\log_2(n!)$ is sharp in order. Use $n$ left
+singletons and the right separating family of Proposition~\ref{prop:cut}
+to avoid $R(\{x\})$. Then $ab=O_\Delta(n\log n)$ with $a=n$.
+Taking the square root of a universal product bound therefore cannot
+give the exponent in~\eqref{eq:width}.
+
+\section{One permutation meeting all candidates}\label{sec:lower}
+
+Suppose both lists are short. We will first select $x$ and $y$, then
+construct a permutation $P$ with $P(x)\ne y$ such that
+\begin{equation}\label{eq:attack}
+  P(A_i)\cap B_j\ne\varnothing
+  \qquad\text{for every }i,j\text{ with }x\in A_i,\ y\in B_j .
+\end{equation}
+This makes~\eqref{eq:cover} fail at $(x,y)$. We need \emph{one} $P$ for
+all these rectangles since the witnesses in~\eqref{eq:rule} may change
+with the permutation.
+
+Alon, Beigel, Kasif, Rudich and Sudakov \cite[Lemmas~3.1, 4.1, 5.2 and
+5.3]{alon} use matchings to meet many sets after excluding specified
+points in a hidden matching problem. An edge internal to $A\cup B$ can
+lie entirely in $A$ or entirely in $B$. Here we need an edge from $A$
+to $B$, with the two sides fixed in advance. We will also need unused
+vertices to complete the permutation without pairing $x$ with $y$.
+
+\subsection{A bipartite matching lemma}
+
+The exponent $2/3$ comes from the cubic term in the lemma below.
+Suppose the width is $k\le n^{2/3}/8$. Distributing one unit of weight
+equally among the members of each nonempty set lets us choose $x,y$
+of weight at most $k/n$ each. Even after deleting these points from the
+sets containing them, the sums of reciprocal sizes on the two sides
+are $u,v=O(k/n)$. With $N=n-1$ and $h=\max\{u,v\}$, this gives
+$Nuvh=O(k^3/n^2)$.
+
+\begin{lemma}\label{lem:hit}
+Let the two sides of a complete bipartite graph each have $N\ge1$ vertices.
+Let $\mathcal A$ and $\mathcal B$ be nonempty finite indexed families of
+nonempty subsets of the respective sides. Write
+\[
+ u=\sum_{A\in\mathcal A}\frac1{|A|},\qquad
+ v=\sum_{B\in\mathcal B}\frac1{|B|},\qquad h=\max\{u,v\}.
+\]
+If
+\begin{equation}\label{eq:threshold}
+  3(u+v)+8Nuvh<1,
+\end{equation}
+there is a matching meeting every $A\times B$ and leaving at least
+one vertex unmatched in each member of both families.
+\end{lemma}
+
+\begin{proof}
+Choose a uniform random bijection between the two sides. Independently
+retain each of its edges with probability $1/4$, obtaining a partial
+matching $T$. We control two quantities, the number of vertices used
+in each set and the total number of rectangles missed.
+
+\smallskip\noindent
+\emph{Unused vertices.}
+Fix the bijection. For a set of size $s$ on either side, the number
+$Z$ of vertices used by $T$ is binomial with parameters $s$ and $1/4$,
+since the vertices lie on distinct edges. Chebyshev's inequality gives
+\[
+ \Pr(Z\ge s/2)\le \frac{3s/16}{(s/4)^2}=\frac3s .
+\]
+A union bound over both families shows that the probability of using
+at least half of any set is at most $3(u+v)$. This holds after averaging
+over the bijection as well.
+
+\smallskip\noindent
+\emph{Missed rectangles.}
+Fix $A,B$ of sizes $s,t$. Equivalently, toss the retention coins at
+the left vertices before sampling the bijection. The number $H$ of
+retained vertices in $A$ is binomial with parameters $s$ and $1/4$.
+Conditional on $H=m$, their images form a uniform $m$-subset of the
+right side. Hence
+\[
+ \Pr\bigl(T\cap(A\times B)=\varnothing\mid H=m\bigr)
+   =\frac{\binom{N-t}{m}}{\binom Nm}
+   \le (1-t/N)^m .
+\]
+The ratio is zero for $m>N-t$. Otherwise each successive draw without
+replacement, conditional on avoiding $B$ so far, avoids $B$ with
+probability at most $1-t/N$. For $m=0$ the bound is $1$.
+Averaging over $H$ gives
+\[
+ \Pr\bigl(T\cap(A\times B)=\varnothing\bigr)
+ \le \bigl(1-t/(4N)\bigr)^s
+ \le \exp\bigl(-st/(4N)\bigr)
+ \le \frac{4N}{st}.
+\]
+The last step uses $e^z\ge z$ for $z>0$. If $D$ counts the missed
+index pairs, linearity of expectation and Markov's inequality give
+\[
+ \E D\le 4Nuv,\qquad
+ \Pr\bigl(D\ge 1/(2h)\bigr)\le 8Nuvh .
+\]
+
+\noindent
+\emph{Repair.}
+By~\eqref{eq:threshold} there is a choice of $T$ using less than half
+of every set and satisfying $D<1/(2h)$. Each set has size at least
+$1/h$, since its reciprocal size is one summand in $u$ or $v$. Thus
+every set has \emph{strictly more than $D$} unused vertices. Process
+the missed rectangles in any order. In each that still lacks an edge,
+join an unused vertex of its left set to an unused vertex of its right
+set. Each addition consumes at most one vertex of any given set, even
+if sets on the same side overlap. At most $D$ edges are added, so all
+choices are possible and every set still has an unused vertex.
+\end{proof}
+
+\subsection{Selecting the two endpoints}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+Assume a correct rule has width $k\le n^{2/3}/8$. We can discard empty
+sets. Every vertex lies in some set on its side, since already for the
+identity permutation it belongs to an accepted pair when $n\ge2$.
+In particular $k\ge1$, excluding any small $n$ for which $n^{2/3}/8<1$.
+
+Distribute one unit of weight from each set equally among its members.
+The resulting weights are
+\[
+ s(x)=\sum_{i:\,x\in A_i}\frac1{|A_i|},
+ \qquad
+ t(y)=\sum_{j:\,y\in B_j}\frac1{|B_j|}.
+\]
+The sums of the weights on the two sides are at most $k$ each. Select
+$x$ and $y$ independently by averaging, so that
+\[
+ s(x),\,t(y)\le r=\frac{k}{n}\le\frac{n^{-1/3}}8 .
+\]
+We have yet to choose the forbidden permutation.
+
+Remove $x$ and $y$ from the two sides. In Lemma~\ref{lem:hit} take
+$N=n-1$ and use the families
+\[
+ \mathcal A=(A_i\setminus\{x\})_{i:\,x\in A_i},
+ \qquad
+ \mathcal B=(B_j\setminus\{y\})_{j:\,y\in B_j}.
+\]
+For each relevant $i$, we have $1/|A_i|\le r<1$, so its reduced set
+is nonempty and
+\[
+ \frac1{|A_i|-1}
+    =\frac{1/|A_i|}{1-1/|A_i|}
+    \le \frac{1/|A_i|}{1-r}.
+\]
+The same estimate holds on the right. Consequently
+\[
+ u,v\le\frac{r}{1-r}\le\frac{n^{-1/3}}7,\qquad
+ 3(u+v)+8Nuvh\le\frac67+\frac8{343}<1 .
+\]
+The lemma gives a matching meeting every candidate rectangle while
+avoiding $x$ and $y$. Both families are nonempty, so we can take one
+unused vertex $x'\ne x$ on the left and one $y'\ne y$ on the right.
+Add the edges $(x,y')$ and $(x',y)$, then pair the equally many
+remaining vertices arbitrarily. The resulting permutation belongs
+to $\CC$ and satisfies~\eqref{eq:attack} with $P(x)\ne y$.
+No disjoint rectangle can certify this nonedge, contradicting
+\eqref{eq:cover}.
+\end{proof}
+
+\section{An upper bound from separating codes}\label{sec:upper}
+
+To certify $(x,y)\notin R$, we first choose a small set $A_i$ that
+contains $x$ and avoids every forbidden predecessor of $y$. We then
+separate $y$ from the entire neighborhood $R(A_i)$. The size bound on
+$A_i$ controls the number of points the second code must avoid.
+
+This upper bound is an application of the superimposed code construction
+of Kautz and Singleton \cite[p.~370, equations (11)--(15)]{ks}.
+For the relevant parameters see also the construction in Inan, Kairouz
+and Ozgur \cite[Theorem~8]{iko}. We give the two codes explicitly to
+show how the parameters and the two degree bounds interact.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Use the powers of two $q,Q$ specified in the theorem. Embed $X$ in
+$\F_q^3$, possible since $q^3\ge n$. Choose $\Delta+1$ distinct slopes
+$t\in\F_q$. For each slope, take the $q^2$ lines of the form
+\[
+ \{(r,tr+c,d)\mid r\in\F_q\},\qquad c,d\in\F_q.
+\]
+Their intersections with $X$ are our left sets. Even counting empty
+sets, there are only $(\Delta+1)q^2$ labels. Each set has size at
+most $q$.
+
+Fix a nonedge $(x,y)$. The $\Delta+1$ selected lines through $x$
+intersect pairwise only in $x$. Each of the at most $\Delta$ points
+of $R^{-1}(\{y\})$ therefore rules out at most one of these lines.
+A surviving line gives
+\begin{equation}\label{eq:small}
+ x\in A_i,\qquad y\notin R(A_i),\qquad |R(A_i)|\le\Delta q .
+\end{equation}
+The right degree bound allows the choice of the line. The left degree
+bound gives the last inequality.
+
+For the right sets, assign to each $b\in Y$ a distinct polynomial $p_b$
+of degree at most two over $\F_Q$. There are $Q^3\ge n$ choices. Use
+the $Q^2$ labels
+\[
+ B_{z,w}=\{b\in Y\mid p_b(z)=w\},\qquad z,w\in\F_Q .
+\]
+For each $b\in R(A_i)$, the polynomial $p_y-p_b$ is nonzero by
+\eqref{eq:small} and has at most two roots. All such $b$ together rule
+out at most $2\Delta q<Q$ evaluation points. Choose a remaining $z$
+and put $w=p_y(z)$. Then $B_{z,w}$ contains $y$ and misses $R(A_i)$.
+
+These two lists are independent of $R$. Use the middle test
+$R(A_i)\cap B_{z,w}=\varnothing$. Equation~\eqref{eq:cover} now holds
+for every $R\in\DD$. Finally, $q\le 2(\Delta+1)n^{1/3}$ and
+$Q\le4\Delta q$ by rounding to powers of two. Since
+$\Delta+1\le16\Delta^2$, we obtain
+\[
+ \max\{(\Delta+1)q^2,Q^2\}
+ \le16\Delta^2 q^2
+ \le64\Delta^2(\Delta+1)^2 n^{2/3}.\qedhere
+\]
+\end{proof}
+
+To relate the construction to \cite[Theorem~8]{iko}, take its noiseless
+case. With field size $s$, $d\ge2$ and $\ell d+1\le s$, the code uses
+$(\ell d+1)s$ tests of size $s^\ell$ on $s^{\ell+1}$ points to separate
+one point from $d$ others. For $\Delta\ge2$, the left sets use
+$(s,\ell,d)=(q,1,\Delta)$ on each of $q$ planes, one for each last
+coordinate. For $\Delta=1$, two slopes suffice directly. On the right,
+$(s,\ell,d)=(Q,2,\Delta q)$ would use just $2\Delta q+1$ evaluation
+positions. We kept all $Q$ for simplicity. Restricting either code to
+the given points preserves separation. The model itself imposes no
+bound on the sizes of the sets in a proposed rule.
+
+\section{An application to finite automata}\label{sec:nfa}
+
+Take $\Sigma=\Sigma_n=X\sqcup\PP\sqcup Y$ with the three types of letters
+distinct. Each permutation is a single letter, so $|\Sigma|=2n+n!$.
+Define the language
+\[
+ \Lang=\{xPy\mid x\in X,\ P\in\PP,\ y\in Y,\ y\ne P(x)\}.
+\]
+A nondeterministic finite automaton (NFA) must recognize $\Lang$ on
+all of $\Sigma^*$. We allow sets of initial and final states, one
+letter per transition, and empty sets of successors. Size counts all
+states, including initial and final ones.
+
+A rule for $\PP$ gives an NFA on four disjoint layers with a single
+initial state $s_0$, the states of $I$, the states of $J$, and a single
+final state $f$. The only edges are
+\[
+ s_0\xrightarrow{x} i\ \text{if }L(x,i),\qquad
+ i\xrightarrow{P} j\ \text{if }M(P,i,j),\qquad
+ j\xrightarrow{y} f\ \text{if }U(y,j).
+\]
+Only words of the prescribed length and types reach $f$, and their
+acceptance is exactly~\eqref{eq:rule}. Conversely, for any NFA recognizing
+$\Lang$, use its entire state set for each label set. Test reachability
+after $x$, a transition on $P$, and acceptance from the second state on
+$y$. An accepting path is precisely a witnessing pair. Thus the least
+total size $s_n$ satisfies
+\[
+ K(\PP)\le s_n\le 2K(\PP)+2.
+\]
+
+\subsection{A restriction on individual states}
+
+For a state $s$ and a permutation $P$, define the slice
+\[
+ D(s,P)=\{y\in Y\mid \text{there is a path from }s
+                   \text{ to a final state on }Py\}.
+\]
+Write $E_z=Y\setminus\{z\}$. After reading $xP$, the whole NFA must
+accept exactly the right letters in $E_{P(x)}$. This is a union over
+the states reachable after $x$. Consider the additional requirement
+\begin{equation}\label{eq:slice}
+ D(s,P)\in\{\varnothing\}\cup\{E_z\mid z\in Y\}
+\end{equation}
+for each state $s$ reachable after a left letter and every $P$.
+
+Let $r_n$ be the least total size under~\eqref{eq:slice}. The four-layer
+machine with singleton labels on both sides and middle test $y\ne P(x)$
+has $2n+2$ states and $D(x,P)=E_{P(x)}$ at its left states.
+
+\begin{corollary}\label{prop:nfa}
+For every $n\ge2$, even if~\eqref{eq:slice} is required only for the
+identity, the union over $x\in X$ of the sets of states reachable after
+reading $x$ in a correct NFA has size at least $n$. Consequently
+\[
+ s_n=\Theta(n^{2/3}),\qquad r_n\ge n,\qquad r_n/s_n=\Omega(n^{1/3}).
+\]
+\end{corollary}
+
+\begin{proof}
+Fix the identity $e$. For each $x$, choose $y\ne e(x)$ and an accepting
+path on $xey$. Its state $s_x$ after $x$ has a nonempty slice $D(s_x,e)$.
+The slice must omit $e(x)$, since otherwise the path to $s_x$ could
+continue to acceptance on $e\,e(x)$. Hence~\eqref{eq:slice} forces
+$D(s_x,e)=E_{e(x)}$. If $s_x$ were reachable on $x'\ne x$, the slice
+would also have to omit $e(x')$. Thus $x\mapsto s_x$ embeds $X$ into
+the union. The bounds on $s_n$ follow from Theorem~\ref{thm:main} and
+the two simulations above. Dividing $r_n\ge n$ by the upper bound on
+$s_n$ gives the ratio for this sequence of alphabets.
+\end{proof}
+
+\smallskip\noindent
+\textbf{A finite example.}
+For $n=64^3=262\,144$ and $\Delta=1$, Section~\ref{sec:upper} gives
+$q=64$ and $Q=256$. One unrestricted NFA for all permutations uses at most
+$1+2\cdot64^2+256^2+1=73\,730$ states in total. Under~\eqref{eq:slice}
+at least $262\,144$ states occur just after left letters. In the
+unrestricted construction $D(i,P)=Y\setminus P(A_i)$ for a line $A_i$.
+The middle test excludes $P(A_i)$, and the polynomial argument works
+for every $y$ outside $P(A_i)$ with this line fixed. Each line is full,
+so the slice omits $64$ letters and the state can serve all $64$ inputs.
+
+\subsection{Which candidate languages impose the restriction?}
+
+For a word $u$, the quotient $u^{-1}\Lang$ consists of all suffixes $v$
+with $uv\in\Lang$. In a bitmap listing membership of length-three words
+in lexicographic order, a fixed prefix selects a contiguous block encoding
+its quotient. The nonempty original quotients with one and two letters
+remaining are, respectively,
+\[
+ \mathcal B_1=\{E_z\mid z\in Y\},\qquad
+ \mathcal B_2=\{F_x\mid x\in X\},\qquad
+ F_x=\{Py\mid P\in\PP,\ y\in E_{P(x)}\}.
+\]
+Indeed a prefix of incorrect types has empty quotient, and the identity
+permutation realizes every omitted letter.
+
+Suppose we represent each $F_x$ as the exact union of a subfamily of
+candidate sets $c\subseteq\Sigma^2$. In bitmap language, union is
+bitwise OR. Require that each candidate's piece
+$c[\alpha]=\{v\mid \alpha v\in c\}$ for $\alpha\in\Sigma$ be empty or
+belong to $\mathcal B_1$. A nonempty candidate used for both $F_x$ and
+$F_{x'}$ would be contained in their intersection. For $x\ne x'$ each
+permutation piece of this intersection omits both $P(x)$ and $P(x')$,
+so it contains no $E_z$. All other pieces are empty. Thus a nonempty
+candidate cannot be shared. At least $n$ candidates are needed at this
+level alone, before any transitions have been specified.
+
+To pass from candidate pieces to actual slices, assume that the state
+$s$ reached after a left letter has candidate label $c_s$. Suppose that
+each actual successor $t$ on $P$ has a label $u_t\subseteq\Sigma$
+equal to the set of letters on which it can reach acceptance in one
+step. If the union of these $u_t$ is exactly $c_s[P]$, then
+$D(s,P)=c_s[P]\cap Y$, giving~\eqref{eq:slice}.
+
+A weaker cover convention also suffices if correct recognition is given
+separately. Require no successors for zero pieces, and for every nonzero
+piece require an exact union from some subfamily of the actual successors.
+Then $E_z\subseteq D(s,P)$ for a nonzero piece $E_z$. Reachability on
+$x$ forces $P(x)\notin D(s,P)$, hence $z=P(x)$ and equality follows.
+Without correct recognition, extra successors could enlarge the union.
+Allowing arbitrary unions of chosen lower-level state languages as
+candidate pieces also changes the problem. The line example realizes
+just such a union containing no $E_z$.
+
+\newpage
+\subsection{Scope of the comparison with bitmap constructions}
+
+We compare two manuscripts of Duarte, Moreira, Prigioniero and Reis.
+
+\smallskip\noindent
+\emph{CIAA author manuscript \cite{ciaa}.}
+Section~2 (p.~3) defines minimality by comparison with all NFAs for
+the language. Section~5 (pp.~10--11) forms candidates by concatenating
+original blocks of the next lower level or zero blocks. When selected
+candidates are states, the exact covers above already require at least
+$n$ states at the level with two letters remaining. Thus the minimality
+assertion in Lemma~8 and Theorem~3 (p.~11), read with this candidate
+domain, fails for $\Lang$ at $n=64^3$.
+The transition formula specifies the nonzero pieces. Taking zero pieces
+to have no edges agrees with Figure~2 (p.~12). The candidate count is
+independent of this last convention.
+
+\smallskip\noindent
+\emph{arXiv version 2 \cite{arxiv}.}
+In Section~3.2 (pp.~10--12), line~9 of Algorithm~1.3 and the independent
+choice of levels support the same candidate domain. The conclusion for
+Lemma~6 and Theorem~3 is conditional on comparison with all NFAs and
+the positional reading of the text. A level-$i$ candidate splits into
+$k=|\Sigma|$ pieces of length $k^{i-1}$, one per letter in order. The second
+argument of the segmentation operation on p.~7 specifies piece length,
+whereas line~14 uses $k$, which agrees only at $i=2$ here. Lines~15--16
+must also pair each letter with its own piece and expand a set of
+successors into individual edges. We make no claim about the literal
+output of the printed pseudocode.
+
+Page~2 of \cite{arxiv} uses the phrase \textquotedblleft minimal
+complete\textquotedblright, while the transition values on pp.~3--4
+lie in the power set of the states. Even if every transition must have
+a nonempty successor set, one rejecting sink suffices to complete the
+unrestricted machine. This gives $73\,731<262\,144$, with the restricted
+lower bound unchanged.
+
+\smallskip
+Neither comparison challenges correct recognition with exact transitions
+or minimality within the stated candidate domain. The text of the
+published Springer chapter \cite{springer} was unavailable for comparison.
+We draw no conclusion about its definitions, construction or results.
+The width theorem and Corollary~\ref{prop:nfa} are independent of
+these readings.
+
+\section{Verification and disclosure}\label{sec:verification}
+
+In Lean~4, both sides use the same finite type.
+With $B=\max\{(\Delta+1)q^2,Q^2\}$, the theorem
+\texttt{GL.jointWidth} gives a correct rule of width at most $B$ and
+the natural-number inequalities
+\[
+ B^3\le \bigl(64\Delta^2(\Delta+1)^2\bigr)^3 n^2,\qquad
+ n^2<(8k)^3\quad\text{for every correct rule of width }k .
+\]
+The common construction for all degree-bounded relations is
+\texttt{GL.upperWidth}. Taking a minimizing rule and applying monotonicity
+of the real cube root gives~\eqref{eq:width}. This step, the asymptotic
+and bit estimates, and the one-cut analysis lie outside the formal statements.
+
+The automata in Lean use $n=262\,144$ throughout.
+\texttt{DGap.separation} checks the unrestricted upper bound and the
+restricted lower bound on total states. The proof of
+\texttt{DGap.lower\_identity} uses states reached after a left letter,
+but its conclusion counts all states. The local implications from the
+two cover conventions are
+\texttt{DGap.restricted\_of\_exact} and
+\texttt{DGap.restricted\_of\_witness}. The general argument, including
+the injection into the union and the ratio, is by hand, as are the
+candidate count, the sink completion and the manuscript comparisons.
+
+\smallskip\noindent
+\textbf{Use of AI.} AI agents contributed to the mathematics, Lean proofs,
+literature comparisons, drafting and checks. Codex also assisted with
+editing and reproduction. This preprint has not undergone academic peer review.
+
+\newpage
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{.35em}
+\bibitem{alon}
+N.~Alon, R.~Beigel, S.~Kasif, S.~Rudich and B.~Sudakov.
+Learning a hidden matching.
+\emph{SIAM Journal on Computing} \textbf{33} (2004), 487--501.
+\doi{10.1137/S0097539702420139}.
+
+\bibitem{ciaa}
+G.~Duarte, N.~Moreira, L.~Prigioniero and R.~Reis.
+\emph{Block Languages and their Bitmap Representations}.
+\href{https://www.dcc.fc.up.pt/~nam/resources/publica/flan16A.pdf}{CIAA 2024 author manuscript},
+14 pages.
+
+\bibitem{springer}
+G.~Duarte, N.~Moreira, L.~Prigioniero and R.~Reis.
+Block languages and their bitmap representations.
+In S.~Z.~Fazekas (ed.), \emph{Implementation and Application of Automata},
+LNCS \textbf{15015}, Springer, 2024, 124--137.
+\doi{10.1007/978-3-031-71112-1_9}.
+
+\bibitem{arxiv}
+G.~Duarte, N.~Moreira, L.~Prigioniero and R.~Reis.
+\emph{On the Representation and State Complexity of Block Languages}.
+\href{https://arxiv.org/abs/2404.11746v2}{arXiv:2404.11746v2}, 2025.
+
+\bibitem{gruber}
+H.~Gruber.
+\href{https://cstheory.stackexchange.com/questions/21900/lower-bound-for-nfa-accepting-3-letter-language}{Answer
+to \emph{Lower bound for NFA accepting 3 letter language}.}
+\emph{Theoretical Computer Science Stack Exchange}, 2014.
+
+\bibitem{gh}
+H.~Gruber and M.~Holzer.
+\emph{Finding Lower Bounds for Nondeterministic State Complexity is Hard}.
+\href{https://eccc.weizmann.ac.il/report/2006/027/}{Electronic Colloquium on Computational Complexity, TR06-027}, 2006.
+
+\bibitem{hps}
+J.~Hromkovi\v c, H.~Petersen and G.~Schnitger.
+On the limits of the communication complexity technique for proving
+lower bounds on the size of minimal NFA's.
+\emph{Theoretical Computer Science} \textbf{410} (2009), 2972--2981.
+\doi{10.1016/j.tcs.2009.03.020}.
+
+\bibitem{iko}
+H.~A.~Inan, P.~Kairouz and A.~Ozgur.
+\emph{Sparse Combinatorial Group Testing}.
+\href{https://arxiv.org/abs/1711.05403v2}{arXiv:1711.05403v2}, 2019.
+
+\bibitem{ks}
+W.~H.~Kautz and R.~C.~Singleton.
+Nonrandom binary superimposed codes.
+\emph{IEEE Transactions on Information Theory} \textbf{10} (1964), 363--377.
+\doi{10.1109/TIT.1964.1053689}.
+
+\bibitem{wei}
+R.~Wei.
+\emph{On Cover-Free Families}.
+\href{https://arxiv.org/abs/2303.17524v1}{arXiv:2303.17524v1}, 2023.
+\end{thebibliography}
+
+\end{document}
