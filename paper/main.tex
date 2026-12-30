@@ -18,7 +18,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{muted}Simultaneous rectangle covers}
 \fancyhead[R]{\small\color{muted}Keita Yamamoto}
-\fancyfoot[L]{\small\color{muted}Preprint v1.0.0 \enspace\textperiodcentered\enspace Not peer reviewed}
+\fancyfoot[L]{\small\color{muted}Preprint v1.1.0 \enspace\textperiodcentered\enspace Not peer reviewed}
 \fancyfoot[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
@@ -470,7 +470,7 @@ total size $s_n$ satisfies
  K(\PP)\le s_n\le 2K(\PP)+2.
 \]
 
-\subsection{A restriction on individual states}
+\subsection{A restriction on individual states}\label{sec:states}
 
 For a state $s$ and a permutation $P$, define the slice
 \[
@@ -521,7 +521,7 @@ The middle test excludes $P(A_i)$, and the polynomial argument works
 for every $y$ outside $P(A_i)$ with this line fixed. Each line is full,
 so the slice omits $64$ letters and the state can serve all $64$ inputs.
 
-\subsection{Which candidate languages impose the restriction?}
+\subsection{Which candidate languages impose the restriction?}\label{sec:candidates}
 
 For a word $u$, the quotient $u^{-1}\Lang$ consists of all suffixes $v$
 with $uv\in\Lang$. In a bitmap listing membership of length-three words
@@ -567,20 +567,33 @@ just such a union containing no $E_z$.
 \newpage
 \subsection{Scope of the comparison with bitmap constructions}
 
-We compare two manuscripts of Duarte, Moreira, Prigioniero and Reis.
+\noindent\emph{Published CIAA chapter \cite{springer}.}
+In Section~2, Duarte, Moreira, Prigioniero and Reis call an NFA minimal
+if it has the fewest states among all NFAs accepting the same language.
+By Section~3, Lemma~1 and the definition following it, $\mathcal B_i$
+consists of the nonzero bitmap blocks for quotients with $i$ letters
+remaining. Section~5 defines a cover by requiring each block to be
+the bitwise OR of a nonempty subfamily. In the construction after Example~7,
+the members of the cover $\mathcal C_i$ are the states of rank~$i$.
+The search restriction just before Lemma~7 requires each letter piece
+to be a block from $\mathcal B_{i-1}$ or zero.
+
+Thus Section~\ref{sec:candidates} applies to $\mathcal C_2$.
+No nonzero candidate can contribute to exact unions for two different
+$F_x$. At $n=64^3$ the construction needs at least $262\,144$ states
+at rank~2 alone. The NFA in Section~\ref{sec:states} recognizes $\Lang$
+with at most $73\,730$ states in total. This contradicts the minimality
+assertion of Lemma~8 and Theorem~3 for the construction as specified.
+The count precedes the
+choice of transitions. It requires only a witnessing subfamily for
+each block, even if the full successor set has a larger union.
 
 \smallskip\noindent
 \emph{CIAA author manuscript \cite{ciaa}.}
-Section~2 (p.~3) defines minimality by comparison with all NFAs for
-the language. Section~5 (pp.~10--11) forms candidates by concatenating
-original blocks of the next lower level or zero blocks. When selected
-candidates are states, the exact covers above already require at least
-$n$ states at the level with two letters remaining. Thus the minimality
-assertion in Lemma~8 and Theorem~3 (p.~11), read with this candidate
-domain, fails for $\Lang$ at $n=64^3$.
-The transition formula specifies the nonzero pieces. Taking zero pieces
-to have no edges agrees with Figure~2 (p.~12). The candidate count is
-independent of this last convention.
+Section~2 (p.~3) gives the same comparison class, and Section~5
+(pp.~10--11) uses the same candidate domain and state assignment.
+The same counterexample applies to minimality in Lemma~8 and Theorem~3
+(p.~11), independently of the treatment of zero pieces in Figure~2 (p.~12).
 
 \smallskip\noindent
 \emph{arXiv version 2 \cite{arxiv}.}
@@ -603,12 +616,15 @@ unrestricted machine. This gives $73\,731<262\,144$, with the restricted
 lower bound unchanged.
 
 \smallskip
-Neither comparison challenges correct recognition with exact transitions
-or minimality within the stated candidate domain. The text of the
-published Springer chapter \cite{springer} was unavailable for comparison.
-We draw no conclusion about its definitions, construction or results.
-The width theorem and Corollary~\ref{prop:nfa} are independent of
-these readings.
+The general definition of a cover in \cite[Section~5]{springer} leaves
+the pieces unrestricted. The construction restricts the search to ensure
+that the cover map $\rho$ is defined on every nonzero piece.
+Allowing arbitrary unions of lower-level state languages as pieces
+would remove the premise of our count.
+Our comparison does not challenge recognition (Lemma~7 of
+\cite{springer}) or minimality within the restricted domain.
+Theorem~\ref{thm:main} and Corollary~\ref{prop:nfa} are independent
+of these readings.
 
 \section{Verification and disclosure}\label{sec:verification}
 
@@ -625,6 +641,7 @@ The common construction for all degree-bounded relations is
 of the real cube root gives~\eqref{eq:width}. This step, the asymptotic
 and bit estimates, and the one-cut analysis lie outside the formal statements.
 
+\newpage
 The automata in Lean use $n=262\,144$ throughout.
 \texttt{DGap.separation} checks the unrestricted upper bound and the
 restricted lower bound on total states. The proof of
@@ -634,17 +651,18 @@ two cover conventions are
 \texttt{DGap.restricted\_of\_exact} and
 \texttt{DGap.restricted\_of\_witness}. The general argument, including
 the injection into the union and the ratio, is by hand, as are the
-candidate count, the sink completion and the manuscript comparisons.
+candidate count, the sink completion and the interpretation of all three texts.
 
 \smallskip\noindent
 \textbf{Use of AI.} AI agents contributed to the mathematics, Lean proofs,
 literature comparisons, drafting and checks. Codex also assisted with
 editing and reproduction. This preprint has not undergone academic peer review.
 
-\newpage
+\medskip
+\small
 \begin{thebibliography}{10}
 \raggedright
-\setlength{\itemsep}{.35em}
+\setlength{\itemsep}{.25em}
 \bibitem{alon}
 N.~Alon, R.~Beigel, S.~Kasif, S.~Rudich and B.~Sudakov.
 Learning a hidden matching.
@@ -662,6 +680,7 @@ G.~Duarte, N.~Moreira, L.~Prigioniero and R.~Reis.
 Block languages and their bitmap representations.
 In S.~Z.~Fazekas (ed.), \emph{Implementation and Application of Automata},
 LNCS \textbf{15015}, Springer, 2024, 124--137.
+We refer to Sections~2, 3 and~5 of the HTML edition.
 \doi{10.1007/978-3-031-71112-1_9}.
 
 \bibitem{arxiv}

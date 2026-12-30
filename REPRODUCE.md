@@ -97,6 +97,16 @@ permutations symbolically and does not enumerate the alphabet.
   $1+2\cdot64^2+256^2+1=73\,730$. Filling empty transitions with a
   rejecting sink adds one state. The general argument and this completion
   are outside the formal statements.
-- Sections 5.2 and 5.3 separate the count of candidates from conditions
-  on actual edges. Interpreting the manuscripts requires comparing their
-  texts with those conditions. Lean proves the conditional implications.
+- For Section 5.3, check the [published definition of minimality](https://link.springer.com/chapter/10.1007/978-3-031-71112-1_9#Sec2)
+  and [Lemma 1 and the nonzero blocks](https://link.springer.com/chapter/10.1007/978-3-031-71112-1_9#Sec3).
+  In [Section 5](https://link.springer.com/chapter/10.1007/978-3-031-71112-1_9#Sec6),
+  compare the cover definition and the construction between Example 7 and
+  Lemma 7 with Section 5.2 of this paper. At rank 2, choose one exact
+  subfamily for each quotient. Check that distinct quotients cannot share
+  a nonzero candidate and that each selected candidate counts as a state.
+  This count needs no equality between a piece and the union over **all**
+  actual successors. Compare the resulting bound with Lemma 8 and the
+  minimality part of Theorem 3. Check the author manuscript and arXiv v2
+  separately using the locations in Section 5.3. Lean checks the two
+  conditional implications about edges above. The count and the readings
+  of the sources are by hand.

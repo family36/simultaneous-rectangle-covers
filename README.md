@@ -1,6 +1,6 @@
 # Simultaneous rectangle covers for complements of bounded-degree relations
 
-**Keita Yamamoto** · Preprint v1.0.0 · Not peer reviewed
+**Keita Yamamoto** · Preprint v1.1.0 · Not peer reviewed
 
 [Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
@@ -42,10 +42,14 @@ $\Omega(n^{1/3})$.
 
 At $n=262\,144$, one unrestricted machine uses at most **73,730 states**
 in total. We do not determine the exact unrestricted minimum.
-The comparison with two
-bitmap manuscripts depends on which pieces are allowed in a candidate
-language. Section 5.3 gives the scope for each manuscript separately.
-The comparison does not cover the published Springer chapter.
+Section 5.3 now compares this bound with the bitmap construction in
+[Duarte et al., CIAA 2024, Section 5](https://link.springer.com/chapter/10.1007/978-3-031-71112-1_9#Sec6).
+Its candidate restriction requires **at least 262,144 states at rank 2**
+before any transitions are chosen. This gives a counterexample to the
+claim of minimality among all NFAs in Lemma 8 and Theorem 3. It leaves
+recognition (Lemma 7) and optimality within the restricted class untouched.
+Section 5.3 treats the author manuscript separately and explains the
+additional assumptions needed for arXiv v2.
 
 ## Verification
 
@@ -53,8 +57,9 @@ The [Lean project](lean/) proves the cubic inequalities for simultaneous
 width. It also checks the finite NFA bounds on total states at $n=262\,144$
 and two sufficient conditions for (7) at that size. The proofs for
 individual cuts, real powers, the general NFA comparison and the ratio
-are by hand. The [reproduction guide](REPRODUCE.md) maps the results to
-the precise Lean statements and lists the remaining checks.
+are by hand. The candidate count and the comparison with the three
+texts are also outside Lean. The [reproduction guide](REPRODUCE.md) maps
+the results to the precise Lean statements and lists the remaining checks.
 
 ## AI use
 
@@ -67,9 +72,9 @@ undergone academic peer review.
 
 - [Reproduction guide](REPRODUCE.md), [PDF build script](build_paper.py) and
   [checksums](SHA256SUMS)
-- [Citation metadata](CITATION.cff) for the v1.0.0 preprint
+- [Citation metadata](CITATION.cff) and [release history](https://github.com/family36/simultaneous-rectangle-covers/releases)
 - [License](LICENSE) covering the paper and documentation under CC BY 4.0
   and the code under MIT
 
 Please cite Keita Yamamoto, *Simultaneous rectangle covers for complements
-of bounded-degree relations*, preprint, v1.0.0.
+of bounded-degree relations*, preprint, v1.1.0.
