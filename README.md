@@ -2,7 +2,7 @@
 
 **Keita Yamamoto** · Preprint v1.1.0 · Archive v1.1.1 · Not peer reviewed
 
-[Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+[Read the paper (PDF)](paper/main.pdf) · [Version DOI 10.5281/zenodo.25838034](https://doi.org/10.5281/zenodo.25838034) · [LaTeX source](paper/main.tex)
 
 ## In plain words
 
@@ -77,6 +77,8 @@ undergone academic peer review.
   and the code under MIT
 
 Please cite Keita Yamamoto, *Simultaneous rectangle covers for complements
-of bounded-degree relations*, preprint v1.1.0, archived as v1.1.1.
+of bounded-degree relations*, preprint v1.1.0, archived as v1.1.1,
+Zenodo (2026). [https://doi.org/10.5281/zenodo.25838034](https://doi.org/10.5281/zenodo.25838034)
+
 The archive adds Zenodo and citation metadata. The PDF, LaTeX source,
 Lean proofs and reproduction instructions are unchanged.
