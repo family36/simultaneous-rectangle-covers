@@ -1,10 +1,10 @@
 cff-version: "1.2.0"
-message: "Please cite this preprint and identify the version used for verification."
+message: "Please cite archive v1.1.1, which contains the unchanged v1.1.0 preprint and proofs."
 title: "Simultaneous rectangle covers for complements of bounded-degree relations"
 authors:
   - family-names: Yamamoto
     given-names: Keita
-version: "1.1.0"
+version: "1.1.1"
 repository-code: "https://github.com/family36/simultaneous-rectangle-covers"
 license: [CC-BY-4.0, MIT]
 keywords:

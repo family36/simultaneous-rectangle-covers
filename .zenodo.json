@@ -1,0 +1,21 @@
+{
+  "title": "Simultaneous rectangle covers for complements of bounded-degree relations",
+  "creators": [
+    {
+      "name": "Yamamoto, Keita"
+    }
+  ],
+  "description": "<p>We study two lists of row sets and column sets that must work for every placement of forbidden cells with bounded row and column degrees. For a fixed positive degree bound, the optimal size of the larger list grows as n to the power 2/3. We also give a separation for nondeterministic finite automata with a restriction on the suffix languages of individual states.</p><p>Archive v1.1.1 contains the unchanged v1.1.0 preprint, LaTeX source, Lean proofs and reproduction instructions. This release adds archival and citation metadata. The AI-assisted preprint has not undergone academic peer review. The paper and documentation are licensed under CC BY 4.0. The Lean and Python code and build configuration are licensed under MIT.</p>",
+  "keywords": [
+    "rectangle covers",
+    "permutations",
+    "separating codes",
+    "nondeterministic finite automata",
+    "Lean"
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.1.1"
+}
